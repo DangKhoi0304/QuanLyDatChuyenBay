@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vé Đã Thanh Toán</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Nền tổng thể */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #f9f9f9, #e6e9f0);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to right, #007BFF, #0056b3);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Container chính */
+        .ticket-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        /* Thẻ vé */
+        .ticket {
+            background: linear-gradient(to bottom right, #ffffff, #f7f9fc);
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            margin: 20px;
+            padding: 25px;
+            width: 350px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .ticket:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Tiêu đề trong thẻ vé */
+        .ticket h2 {
+            text-align: center;
+            color: #007BFF;
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        /* Thông tin trong thẻ vé */
+        .ticket p {
+            margin: 12px 0;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .ticket p strong {
+            font-weight: 600;
+        }
+
+        /* Nút trở về trang chủ */
+        .home-button {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .home-button a {
+            background: linear-gradient(to right, #007BFF, #0056b3);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .home-button a:hover {
+            background: linear-gradient(to right, #0056b3, #003f7f);
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, #007BFF, #0056b3);
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 0.9rem;
+            margin-top: 30px;
+            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        Vé Đã Thanh Toán
+    </header>
+
+    <!-- Main content -->
+    <main>
+        <div class="ticket-container">
+            <div class="ticket">
+                <h2>Thông Tin Chuyến Bay</h2>
+                <p><strong>Mã Chuyến Bay:</strong> {{ chuyenBay.maChuyenBay }}</p>
+                <p><strong>Tên Tuyến Bay:</strong> {{ chuyenBay.tuyenBay.tenTuyenBay }}</p>
+                <p><strong>Giờ Đi:</strong> {{ chuyenBay.gioDi.strftime("%H:%M, %d/%m/%Y") }}</p>
+                <p><strong>Giá Vé:</strong>
+                    <span style="color: #e74c3c; font-weight: 600;">{{ total_price|currency_format }} VND</span>
+                </p>
+                <p><strong>Loại Vé:</strong> {{ loai_ve }}</p>
+                <p><strong>Số Lượng Vé:</strong> {{ so_luong_ve }}</p>
+            </div>
+        </div>
+
+        <!-- Nút trở về -->
+        <div class="home-button">
+            <a href="{{ url_for('index') }}">Trở về trang chủ</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Chúc bạn có một chuyến bay an toàn và thú vị!</p>
+    </footer>
+</body>
+</html>
